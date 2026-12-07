@@ -152,8 +152,8 @@ body{overflow-x:clip}
 /* the name, set big like the title on a sleeve */
 .intro h1{font-size:clamp(36px,5.6vw,52px);line-height:1;letter-spacing:-.045em;text-wrap:balance}
 .role{margin:12px 0 0;font:400 13px/1.4 var(--mono);color:var(--muted)}
-/* the photo is the record's label: two fine grooves run round it */
-.avatar{grid-column:2 / 4;grid-row:1 / 5;justify-self:end;position:relative;width:196px;height:196px;margin:18px;padding:0;border:0;border-radius:50%;overflow:hidden;background:var(--line);box-shadow:0 0 0 9px var(--bg),0 0 0 10px var(--line),0 0 0 17px var(--bg),0 0 0 18px var(--line);-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;transition:box-shadow .35s ease}
+/* the photo is the record's label: one fine groove runs round it */
+.avatar{grid-column:2 / 4;grid-row:1 / 5;justify-self:end;position:relative;width:212px;height:212px;margin:10px;padding:0;border:0;border-radius:50%;overflow:hidden;background:var(--line);box-shadow:0 0 0 9px var(--bg),0 0 0 10px var(--line);-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;transition:box-shadow .35s ease}
 /* the photo can't be grabbed: clicks, right-clicks and long presses land on the button, never on the image itself */
 .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1);-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;pointer-events:none}
 /* point at it and it leans in a little */
@@ -389,8 +389,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;ma
   section{margin-top:44px}
   /* on a phone: the switches just above the photo, then name and photo, what's on (on two lines, under the photo),
      then the menu across the whole width */
-  .avatar{width:118px;height:118px;margin:12px 12px 12px 8px;box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--line),0 0 0 11px var(--bg),0 0 0 12px var(--line)}
-  .intro h1{font-size:34px}
+  .avatar{width:128px;height:128px;margin:7px 7px 7px 3px;box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--line)}
+  /* the name and the photo share a row: on narrower phones the name steps down so all of it shows beside the photo */
+  .intro h1{font-size:clamp(20px,calc(16vw - 32px),34px)}
   .role{font-size:12px}
   :root:not([data-style="remaster"]) .lede{font-size:20px}
   :root:not([data-style="remaster"]) section:not(.about){margin-top:56px;padding-top:22px}
