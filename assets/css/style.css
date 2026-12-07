@@ -89,6 +89,30 @@ body{overflow-x:clip}
 :root:not([data-style="remaster"]).js .intro::before{content:"";position:absolute;z-index:-1;inset:0 calc((100% - 100vw) / 2);background:var(--bg);transition:background-color .35s ease}
 .intro::after{content:"";position:absolute;left:calc((100% - 100vw) / 2);right:calc((100% - 100vw) / 2);bottom:0;height:1px;background:var(--line);opacity:0;pointer-events:none;transition:opacity .2s}
 .stuck .intro::after{opacity:1}
+/* Once the menu is stuck on top, the name and a small photo ride in the bar: the photo is the record's label in
+   miniature, one fine groove and all. On wider screens they sit at the menu's left and its links step over to the
+   right end; on phones they get a row of their own just above the menu. A click on them goes back to the top */
+.intro{--brand-row:0px}
+.brand{position:absolute;left:0;bottom:0;z-index:1;display:flex;align-items:center;gap:10px;height:var(--menu-h,41px);font:600 15px/1 var(--sans);letter-spacing:-.02em;color:var(--text);text-decoration:none;white-space:nowrap;opacity:0;visibility:hidden;transform:translateX(-6px);transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s}
+.brand img{flex:none;width:26px;height:26px;border-radius:50%;object-fit:cover;background:var(--line);box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--line);pointer-events:none;-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;transition:box-shadow .35s ease}
+.js.stuck .brand{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s}
+[data-style="remaster"] .brand{display:none}
+@media (min-width:521px){
+  :root:not([data-style="remaster"]) .menu{transition:padding-left .35s cubic-bezier(.2,.7,.2,1)}
+  :root:not([data-style="remaster"]).stuck .menu{padding-left:max(calc(var(--brand-w,140px) + 28px),calc(100% - var(--links,330px)))}
+}
+@media (min-width:521px) and (max-width:600px){.menu{gap:16px}}
+@media (max-width:520px){
+  .intro{--brand-row:38px}
+  .brand{bottom:var(--menu-h,41px);height:var(--brand-row)}
+  /* anything the page has to say shows at the right of that row, level with the name */
+  :root:not([data-style="remaster"]).stuck .note .say{top:10px}
+  /* a menu click lands each track just under the taller bar */
+  :root:not([data-style="remaster"]) section:not(.about){scroll-margin-top:90px}
+}
+@media (prefers-reduced-motion:reduce){
+  .brand,.js.stuck .brand,:root:not([data-style="remaster"]) .menu{transition:none}
+}
 
 /* Light / dark switch: a half-moon */
 .mode{grid-column:3;grid-row:5;justify-self:start;width:32px;height:32px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer;transition:color .2s,background .2s,transform .5s cubic-bezier(.2,.7,.2,1)}
@@ -294,27 +318,10 @@ body{overflow-x:clip}
 .clips .meta a:hover{color:var(--text);text-decoration-color:var(--faint)}
 @media (max-width:640px){.clips{grid-template-columns:1fr}}
 
-/* The small interactive bits: only there when the script is (they need it), and quiet: the site's muted grey, the
-   section's colour only on what can be touched */
-.calc,.suggest,.request{display:none}
-.js .calc{display:block}
-.js .suggest,.js .request{display:flex}
-
-/* Eight Days a Week: a sentence with a number in it you can change, and an album you can flip */
-.calc{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
-.calc p{margin:0}
-.calc-name{color:var(--text);font-weight:500}
-.calc input{width:4.2ch;margin:0 2px;padding:0 2px;font:inherit;font-weight:500;color:var(--text);text-align:center;background:none;border:0;border-bottom:1.5px solid var(--c);border-radius:0;-moz-appearance:textfield;appearance:textfield}
-.calc input::-webkit-outer-spin-button,.calc input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.calc input:focus{outline:none;background:color-mix(in srgb,var(--c) 10%,transparent)}
-.calc output{color:var(--text);font-weight:500;font-variant-numeric:tabular-nums}
-.album{font:inherit;color:var(--text);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted;text-decoration-color:var(--c);text-underline-offset:3px}
-.album:hover{text-decoration-style:solid}
-.calc .calc-src{margin-top:4px;font-size:12px;color:var(--faint)}
-.calc-src a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:2px}
-.calc-src a:hover{color:var(--muted)}
-
-/* Next on the setlist: one line, a box and a small button */
+/* Next on the setlist: one line, a box and a small button. Only there when the script is (it needs it), and quiet:
+   the site's muted grey, the section's colour only on what can be touched */
+.suggest{display:none}
+.js .suggest{display:flex}
 .suggest{flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:6px;margin-top:14px;font-size:14px;color:var(--muted)}
 .suggest input{flex:0 1 240px;min-width:0;padding:2px 0;font:inherit;color:var(--text);background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
 .suggest input::placeholder{color:var(--faint)}
@@ -322,15 +329,8 @@ body{overflow-x:clip}
 .suggest button{font:500 12.5px/1 var(--sans);color:var(--text);background:none;border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer;transition:background .15s,border-color .15s}
 .suggest button:hover{border-color:color-mix(in srgb,var(--c) 50%,transparent);background:color-mix(in srgb,var(--c) 7%,transparent)}
 .thanks{flex-basis:100%;min-height:1.4em;color:var(--text)}
-
-/* The request line */
-.request{flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:4px;margin-top:14px;font-size:14px;color:var(--muted)}
-.request input{flex:0 1 240px;min-width:0;padding:2px 0;font:inherit;color:var(--text);background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
-.request input::placeholder{color:var(--faint)}
-.request input:focus{outline:none;border-bottom-color:var(--c)}
-.dj{flex-basis:100%;min-height:1.4em;color:var(--text)}
-/* phones zoom into any text box set under 16px, so on a phone both boxes are 16px */
-@media (max-width:640px){.request input,.suggest input,.calc input{font-size:16px}}
+/* phones zoom into any text box set under 16px, so on a phone the box is 16px */
+@media (max-width:640px){.suggest input{font-size:16px}}
 
 /* "Show all" and other quiet buttons */
 .more,.inline{font:inherit;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}

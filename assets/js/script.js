@@ -93,12 +93,23 @@
   const menu = document.querySelector(".menu");
   const items = menu ? [...menu.querySelectorAll('a[href^="#"]')]
     .map((a) => [a, document.getElementById(a.hash.slice(1))]).filter((p) => p[1]) : [];
-  const tuck = () => { if (header && menu) header.style.setProperty("--tuck", -menu.offsetTop + "px"); };
+  // Once it's stuck, the name and a small photo ride in the bar: beside the menu, whose links step over to the right
+  // end, or on phones in a row of their own just above it (--brand-row, from the stylesheet, keeps that row in view)
+  const brand = document.querySelector(".brand");
+  const row = () => (header ? parseFloat(getComputedStyle(header).getPropertyValue("--brand-row")) || 0 : 0);
+  const tuck = () => {
+    if (!header || !menu) return;
+    header.style.setProperty("--tuck", row() - menu.offsetTop + "px");
+    header.style.setProperty("--menu-h", menu.offsetHeight + "px");
+    const a = menu.firstElementChild, z = menu.lastElementChild;
+    if (a && z) header.style.setProperty("--links", z.offsetLeft + z.offsetWidth - a.offsetLeft + "px");
+    if (brand) header.style.setProperty("--brand-w", brand.offsetWidth + "px");
+  };
   let ended = false, steered = 0; // steered: when the page last scrolled itself (a typed title)
   const spy = () => {
     if (!menu) return;
     const edge = menu.getBoundingClientRect();
-    root.classList.toggle("stuck", edge.top <= 0.5);
+    root.classList.toggle("stuck", edge.top <= row() + 0.5);
     const line = edge.bottom + window.innerHeight * 0.2;
     let on = null;
     items.forEach(([a, s]) => { if (s.getBoundingClientRect().top <= line) on = a; });
@@ -302,6 +313,7 @@
   // The photo is just a photo: no "Save image" menu and no dragging it out of the page
   const avatar = document.querySelector(".avatar");
   if (avatar) ["contextmenu", "dragstart"].forEach((t) => avatar.addEventListener(t, (e) => e.preventDefault()));
+  if (brand) brand.addEventListener("dragstart", (e) => e.preventDefault());
 
   // "Show all": reveal the rest of a list, and fold it back
   document.querySelectorAll("button.more").forEach((btn) => {
@@ -378,30 +390,6 @@
     cues.forEach((c) => c.addEventListener("click", (e) => { e.preventDefault(); roll(c); }));
   }
 
-  // Eight Days a Week: a prompt habit, in album plays. About 0.3 Wh a text prompt, a 50-watt stereo, and the study's
-  // 82 TWh (the sources are on the page, under it)
-  const calc = document.getElementById("prompts");
-  if (calc) {
-    const WH = 0.3, STEREO = 50, STUDY = 82e12;
-    const albums = [["The Dark Side of the Moon", 42 * 60 + 49], ["Abbey Road", 47 * 60 + 3]];
-    const n = calc.querySelector("input"), album = calc.querySelector(".album");
-    const put = (c, t) => { calc.querySelector(c).textContent = t; };
-    const num = (x, d) => x.toLocaleString("en-US", { maximumFractionDigits: d });
-    const per = () => Math.max(0, Math.min(10000, Math.round(Number(n.value)) || 0));
-    let a = 0;
-    const draw = () => {
-      const wh = per() * 365 * WH, play = STEREO * albums[a][1] / 3600, times = Math.round(wh / play);
-      put(".kwh", wh >= 1000 ? num(wh / 1000, wh < 10000 ? 1 : 0) + " kWh" : num(wh, 0) + " Wh");
-      put(".plays", times === 1 ? "once" : num(times, 0) + " times");
-      put(".all", num(STUDY / play / 1e12, 1) + " trillion");
-      album.querySelector("i").textContent = albums[a][0];
-    };
-    n.addEventListener("input", draw);
-    n.addEventListener("change", () => ga("calculator", { prompts: String(per()) }));
-    album.addEventListener("click", () => { a = 1 - a; draw(); ga("calculator", { album: albums[a][0] }); });
-    draw();
-  }
-
   // Next on the setlist: a song for the band to cover. It goes to Analytics as typed, minus anything that looks like
   // an email address, a link or a phone number, and at most five a visit
   const sug = document.querySelector(".suggest");
@@ -417,93 +405,6 @@
       ga("cover_suggestion", { suggestion: t });
       thanks.textContent = "♪ " + t + ": on the list for the band. Thank you!";
       box.value = "";
-    });
-  }
-
-  // The request line: a Beatles or Pink Floyd title, and the page plays along. Requests go to Analytics as the
-  // title it recognised, or as typed if it is only letters (anything else is just "(other)")
-  const req = document.querySelector(".request");
-  if (req) {
-    const field = req.querySelector("input"), dj = req.querySelector(".dj");
-    const key = (t) => t.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase()
-      .replace(/\b(by )?(the )?(beatles|pink floyd)\b/g, " ").replace(/[’‘'`]/g, "").replace(/[^a-z0-9 ]+/g, " ")
-      .replace(/\s+/g, " ").trim().replace(/^the /, "");
-    const PF = "Pink Floyd", TB = "The Beatles";
-    const cambridge = () => new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }).format(new Date()).toLowerCase();
-    const top = () => { steered = Date.now(); window.scrollTo({ top: 0 }); };
-    // title: [band, the reply, what the page does]
-    const hits = {
-      "Money": [PF, "To the papers: who pays for AI?", () => go("papers", "Money.")],
-      "Taxman": [TB, "To the papers: who pays for AI?", () => go("papers", "Taxman.")],
-      "Paperback Writer": [TB, "To the papers.", () => go("papers", "Paperback Writer.")],
-      "Breathe": [PF, "To the work on air and health.", () => go("work", "Breathe.")],
-      "Us and Them": [PF, "To the work.", () => go("work", "Us and Them.")],
-      "Welcome to the Machine": [PF, "To the data centers.", () => go("work", "Welcome to the Machine.")],
-      "The Great Gig in the Sky": [PF, "To what the cloud really costs.", () => go("work", "The Great Gig in the Sky.")],
-      "Eight Days a Week": [TB, "To the calculator.", () => go("prompts", "Eight Days a Week.")],
-      "Here, There and Everywhere": [TB, "To the press.", () => go("press", "Here, There and Everywhere.")],
-      "A Day in the Life": [TB, "To the band.", () => go("music", "A Day in the Life.")],
-      "Wish You Were Here": [PF, "Rolling the band’s video.", () => { if (watch) watch.click(); }],
-      "Time": [PF, "", null],
-      "Here Comes the Sun": [TB, "Lights on.", () => flipTo(false)],
-      "Good Day Sunshine": [TB, "Lights on.", () => flipTo(false)],
-      "The Dark Side of the Moon": [PF, "Lights off.", () => flipTo(true)],
-      "Brain Damage": [PF, "Lights off.", () => flipTo(true)],
-      "Eclipse": [PF, "Lights off.", () => flipTo(true)],
-      "Let It Be": [TB, "Back to how everyone first sees it.", typed.letitbe],
-      "Revolution": [TB, "Spinning the record.", () => { if (mix) mix.click(); }],
-      "Get Back": [TB, "Back to the top.", top],
-      "Come Together": [TB, "The email’s just above.", null],
-      "Help!": [TB, "It’s a valid subject line. The email’s just above.", null],
-      "Speak to Me": [PF, "The email’s just above.", null],
-      "Keep Talking": [PF, "The email’s just above.", null],
-      "Is There Anybody Out There?": [PF, "Yes: you.", null],
-      "Hello, Goodbye": [TB, "Hello.", null],
-      "The End": [TB, "Thanks for listening.", null],
-      "Shine On You Crazy Diamond": [PF, "Shining on.", null],
-    };
-    // and the rest it knows, without a trick of their own
-    const more = {
-      [TB]: ["Yesterday", "Hey Jude", "In My Life", "Strawberry Fields Forever", "All You Need Is Love",
-        "Twist and Shout", "Yellow Submarine", "Norwegian Wood", "Michelle", "Ticket to Ride", "A Hard Day’s Night",
-        "Love Me Do", "She Loves You", "I Want to Hold Your Hand", "Lucy in the Sky with Diamonds",
-        "With a Little Help from My Friends", "Sgt. Pepper’s Lonely Hearts Club Band", "While My Guitar Gently Weeps",
-        "Golden Slumbers", "The Long and Winding Road", "Across the Universe", "Something", "Blackbird", "Piggies",
-        "Because", "Birthday", "Sun King", "Julia", "Penny Lane", "Nowhere Man", "Helter Skelter", "I Am the Walrus",
-        "Octopus’s Garden", "Rain", "Two of Us", "Day Tripper", "Eleanor Rigby", "Get Back", "Don’t Let Me Down"],
-      [PF]: ["Comfortably Numb", "Another Brick in the Wall", "Learning to Fly", "High Hopes", "Hey You",
-        "Echoes", "On the Run", "Any Colour You Like", "Have a Cigar", "Dogs", "Pigs (Three Different Ones)", "Sheep",
-        "Run Like Hell", "Young Lust", "Coming Back to Life", "Marooned", "Sorrow", "One of These Days",
-        "Interstellar Overdrive", "Careful with That Axe, Eugene", "Set the Controls for the Heart of the Sun",
-        "Nobody Home", "Mother", "Goodbye Blue Sky", "The Show Must Go On", "In the Flesh", "Astronomy Domine",
-        "See Emily Play", "Arnold Layne", "Fearless", "Time", "Us and Them"],
-    };
-    const book = new Map();
-    Object.entries(more).forEach(([band, titles]) => titles.forEach((t) => book.set(key(t), [t, band, "", null])));
-    Object.entries(hits).forEach(([t, h]) => book.set(key(t), [t, ...h]));
-    const find = (k) => {
-      if (book.has(k)) return book.get(k);
-      let best = null; // "comfortably numb live", or just "comfortably"
-      book.forEach((v, bk) => {
-        if ((k.startsWith(bk + " ") || (k.length >= 6 && bk.startsWith(k))) && (!best || bk.length > best[0].length)) best = [bk, v];
-      });
-      return best && best[1];
-    };
-    req.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const k = key(field.value);
-      if (!k) return;
-      const hit = find(k);
-      if (!hit) {
-        dj.textContent = "Not in the crates. Try a Beatles or Pink Floyd title.";
-      } else {
-        const [t, band, line, act] = hit;
-        const reply = t === "Time" ? "It’s " + cambridge() + " in Cambridge." : line || "Good pick. Not on tonight’s setlist, but noted.";
-        dj.textContent = "♪ " + t + " · " + band + ". " + reply;
-        if (act) setTimeout(act, 500);
-      }
-      ga("song_request", { song: hit ? hit[0] : /^[a-z ]{2,40}$/.test(k) ? k : "(other)", known: hit ? "yes" : "no" });
-      field.value = "";
     });
   }
 })();

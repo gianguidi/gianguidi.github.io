@@ -96,7 +96,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
   <!-- the mastheads: a blackletter and a Didone, cut down to just the letters the journal and outlet names use -->
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=UnifrakturMaguntia&display=swap&text=%20ABCDFGHIJNPRSTWYZabcdefghiklmnoprstuvwy" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=f23b873" />
+  <link rel="stylesheet" href="assets/css/style.css?v=e9aeb30" />
   <script>
     // before first paint: every visit lands on the light side (here comes the sun), even for someone who flipped to
     // dark last time; the old saved choice is cleared. The 2026 remaster is shelved for now: its styles stay in the
@@ -135,6 +135,8 @@
         <a href="#music">Music</a>
         <a href="#contact">Contact</a>
       </nav>
+      <!-- once you scroll and the menu sticks on top, the name and a small photo ride in the bar with it; a click goes back up -->
+      <a class="brand" href="#top" aria-label="Gianluca Guidi, back to the top"><img src="assets/img/avatar.jpg?v=1662b2f" alt="" width="400" height="400" decoding="async" draggable="false" /><span>Gianluca Guidi</span></a>
     </header>
 
     <section class="about">
@@ -187,14 +189,6 @@
         </li>
       </ol>
       <p class="muted aside">In short: what the great gig in the sky really costs, and who ends up paying for it.</p>
-      <!-- Eight Days a Week: a prompt habit, in album plays. 0.3 Wh a text prompt (between Google's 0.24 and OpenAI's
-           0.34, both 2025), a 50-watt stereo, 42:49 and 47:03 a play, and the study's 82 TWh. Only shown with the script -->
-      <div class="calc" id="prompts">
-        <p><span class="calc-name">Eight Days a Week.</span> <label for="calc-n">AI prompts a day:</label> <input id="calc-n" type="number" inputmode="numeric" min="0" max="10000" step="1" value="10">
-          That’s about <output class="kwh">1.1 kWh</output> a year, or <button class="album" type="button" title="Switch album"><i>The Dark Side of the Moon</i></button> played <output class="plays">31 times</output> on a 50-watt stereo.
-          The 403 data centers in our study used enough for <output class="all">2.3 trillion</output> plays.</p>
-        <p class="calc-src">At about 0.3 Wh a text prompt, between <a href="https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference" target="_blank" rel="noopener">Google’s 0.24</a> and <a href="https://blog.samaltman.com/the-gentle-singularity" target="_blank" rel="noopener">OpenAI’s 0.34</a> (2025), and the study’s 82 TWh for May 2024 to April 2025.</p>
-      </div>
     </section>
 
     <section id="papers">
@@ -353,12 +347,6 @@
     <section id="contact">
       <h2>Come Together <span class="count">contact</span></h2>
       <p>For press, policy or research, write to <a href="mailto:ggianluca@hsph.harvard.edu">ggianluca@hsph.harvard.edu</a>. “Help!” is also a valid subject line.</p>
-      <!-- The request line: a Beatles or Pink Floyd title, and the page plays along. Only shown with the script -->
-      <form class="request" autocomplete="off">
-        <label for="req">Or call the request line:</label>
-        <input id="req" type="text" maxlength="60" placeholder="a Beatles or Pink Floyd title" enterkeyhint="go" spellcheck="false">
-        <output class="dj" for="req" aria-live="polite"></output>
-      </form>
     </section>
 
     <footer>
@@ -368,7 +356,7 @@
     </footer>
   </main>
 
-  <script src="assets/js/script.js?v=698081e"></script>
+  <script src="assets/js/script.js?v=177c18b"></script>
 
   <!-- GA4: more detailed tracking (Scholar, email, outbound, video, "show all") -->
   <script>
