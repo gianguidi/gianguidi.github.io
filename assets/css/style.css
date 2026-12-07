@@ -550,6 +550,70 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;ma
   [data-style="remaster"].js section:not(.about){opacity:1;transform:none;transition:none}
 }
 
+/* wide screens: the site uses the whole window. The name set big with the photo at the far right, the opening
+   beside the project card, and each track's title in a column on the left that stays in view while you read it.
+   Phones and narrower windows are untouched (everything here is inside the wide-screen query) */
+@media (min-width:1100px){
+  /* the page: from a 640px column to most of the window */
+  .page{max-width:1400px;padding-left:64px;padding-right:64px;display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:96px}
+  .page > *{grid-column:1 / -1}
+
+  /* header: the name set big across the left, the photo at the far right; the switches at the page's right edge */
+  :root:not([data-style="remaster"]) .intro{--sw-right:0px}
+  .intro h1{font-size:clamp(64px,6.4vw,104px);letter-spacing:-.05em}
+  .role{font-size:14px;margin-top:18px}
+  .avatar{width:260px;height:260px}
+  /* once stuck, the menu's links stop short of the two switches */
+  :root:not([data-style="remaster"]).stuck .menu{padding-left:calc(100% - var(--links,330px) - 110px)}
+  .menu{gap:26px;font-size:14px}
+
+  /* the opening: the words on the left, the project as a card under the photo on the right */
+  .about{grid-column:1;grid-row:2;margin-top:0}
+  :root:not([data-style="remaster"]) .bio{font-size:19px;max-width:720px}
+  :root:not([data-style="remaster"]) .lede{font-size:34px;line-height:1.25;letter-spacing:-.03em;max-width:820px}
+  .project{grid-column:2;grid-row:2;align-self:start;margin:6px 0 0;grid-template-columns:1fr;gap:18px}
+
+  /* every track: the hairline across the whole page, its title and number in a column on the left that stays in
+     view while you read the track, the content on the right */
+  :root:not([data-style="remaster"]) section:not(.about){display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:80px;align-items:start;margin-top:96px;padding-top:32px}
+  :root:not([data-style="remaster"]) section:not(.about) > *{grid-column:2;min-width:0}
+  :root:not([data-style="remaster"]) section:not(.about) > h2{grid-column:1;grid-row:1 / span 40;position:sticky;top:72px;font-size:36px;margin:0}
+  :root:not([data-style="remaster"]) section:not(.about) > h2 .count{display:block;margin:14px 0 0;vertical-align:0}
+
+  /* Us and Them: the three threads side by side */
+  .threads{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+  .threads > li{grid-template-columns:1fr}
+  .points{grid-column:1;grid-row:auto;margin-top:14px}
+  .threads p{font-size:15.5px;line-height:1.55}
+
+  /* papers, press and code: two columns of rows */
+  #papers-list,#press-list,#code .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;align-content:start}
+  #papers-list li,#press-list li,#code .list li{margin:0 -10px}
+  section > .more{justify-self:start;margin-top:16px}
+
+  /* on air: the screen big on the left, the two interviews stacked beside it */
+  .onair{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:24px;align-items:start}
+  .onair-head{grid-column:1 / -1}
+  .screen{margin:0}
+  .clips{grid-template-columns:1fr}
+
+  /* A Day in the Life: the words, and the band's video beside them */
+  :root:not([data-style="remaster"]) #music{grid-template-columns:300px minmax(0,1fr) 300px}
+  #music > .video{grid-column:3;grid-row:1 / span 6;margin:0}
+  #music > .video.tall video{width:100%}
+
+  :root:not([data-style="remaster"]) #contact p{font-size:22px;letter-spacing:-.02em}
+  footer{margin-top:96px}
+}
+/* a laptop-wide window: the title column and the gaps a little tighter, so the words keep a comfortable width */
+@media (min-width:1100px) and (max-width:1279px){
+  .page{padding-left:48px;padding-right:48px;column-gap:64px;grid-template-columns:minmax(0,1fr) 340px}
+  :root:not([data-style="remaster"]) section:not(.about){grid-template-columns:230px minmax(0,1fr);column-gap:48px}
+  :root:not([data-style="remaster"]) section:not(.about) > h2{font-size:32px}
+  :root:not([data-style="remaster"]) #music{grid-template-columns:230px minmax(0,1fr) 260px}
+  .threads{gap:28px}
+}
+
 /* on paper: every section shows, no grain */
 @media print{
   .reveal section{opacity:1 !important;transform:none !important}
