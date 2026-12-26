@@ -34,7 +34,7 @@
       "@id": "https://gianguidi.github.io/#page",
       "url": "https://gianguidi.github.io/",
       "name": "Gianluca Guidi",
-      "dateModified": "2026-12-26",
+      "dateModified": "2026-11-03",
       "mainEntity": {"@id": "https://gianguidi.github.io/#me"}
     },
     {
@@ -86,18 +86,21 @@
   <meta property="og:url" content="https://gianguidi.github.io/" />
   <meta name="twitter:card" content="summary" />
   <meta name="color-scheme" content="light" />
-  <meta name="theme-color" content="#f6f2ea" />
+  <meta name="theme-color" content="#fbfbfa" />
   <!-- the tab icon: a record, the label in the six colours (SVG where it works, the .ico and the touch icon everywhere else) -->
   <link rel="icon" href="/favicon.ico?v=40f1ebd" sizes="32x32">
   <link rel="icon" href="/favicon.svg?v=40f1ebd" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=40f1ebd">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=46fe26c" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+  <!-- the mastheads: a blackletter and a Didone, cut down to just the letters the journal and outlet names use -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=UnifrakturMaguntia&display=swap&text=%20ABCDFGHIJNPRSTWYZabcdefghiklmnoprstuvwy" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=7b49370" />
   <script>
-    // before first paint: the parts rise in only when the script runs (without it, everything simply shows), and
-    // every visit lands on the light side: an old saved dark choice is cleared
+    // before first paint: every visit lands on the light side (here comes the sun), even for someone who flipped to
+    // dark last time; the old saved choice is cleared. The 2026 remaster is shelved for now: its styles stay in the
+    // stylesheet under data-style="remaster", but nothing turns it on
     (function () {
       document.documentElement.classList.add("js");
       try { localStorage.removeItem("theme"); } catch (e) {}
@@ -105,147 +108,142 @@
   </script>
 </head>
 
-<body id="top">
-  <header class="bar">
-    <div class="wrap">
-      <a class="name" href="#top"><img src="assets/img/avatar.jpg" alt="" width="400" height="400" /><span>Gianluca Guidi</span></a>
-      <nav aria-label="Sections">
-        <a href="#work" style="--c:var(--amber)">Work</a>
-        <a href="#project" style="--c:var(--amber)">Project</a>
-        <a href="#papers" style="--c:var(--teal-2)">Papers</a>
-        <a href="#press" style="--c:var(--ember)">Press</a>
-        <a href="#code" style="--c:var(--teal-2)">Code</a>
-        <a href="#music" style="--c:var(--teal-2)">Music</a>
-        <a href="#contact" style="--c:var(--teal)">Contact</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-text">
+<body>
+  <main class="page" id="top">
+    <header class="intro">
+      <div class="avatar">
+        <img src="assets/img/gianluca.jpg?v=f205707" alt="Gianluca Guidi" width="800" height="800" draggable="false" />
+      </div>
+      <div>
         <h1>Gianluca Guidi</h1>
-        <p class="role">Postdoc · Harvard</p>
-        <p class="bio">I’m a postdoc at Harvard working with <a href="https://scholar.google.com/citations?hl=en&user=RSwElNMAAAAJ" target="_blank" rel="noopener">Francesca Dominici</a>, after a PhD in AI for Social Sciences.</p>
-        <p class="lede">I investigate the <mark>hidden costs of AI</mark> and what they mean for society and policy.</p>
-        <p class="btns">
-          <a class="btn solid" href="mailto:ggianluca@hsph.harvard.edu">Email me</a>
-          <a class="btn" href="https://scholar.google.com/citations?hl=it&user=mu45z3kAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
-        </p>
+        <p class="role">Postdoc, Harvard</p>
       </div>
-      <div class="hero-photo"><img src="assets/img/gianluca.jpg" alt="Gianluca Guidi" width="800" height="800" /></div>
+      <button class="mix" type="button" aria-label="Give the record a spin">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" /><circle class="groove" cx="10" cy="10" r="4.75" /><circle class="label" cx="10" cy="10" r="1.6" /><circle class="label" cx="10" cy="5.6" r=".9" /></svg>
+      </button>
+      <button class="mode" type="button" aria-label="Switch between light and dark">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" /><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" /></svg>
+      </button>
+      <!-- what's on: which pressing (the record) and which side (the moon) -->
+      <span class="note" aria-hidden="true"><span class="press"></span><span class="side"></span><span class="say"></span></span>
+      <!-- the menu: plain words for the song titles; it stays on top as you scroll, and the section you're in lights up in its colour -->
+      <nav class="menu" aria-label="Sections">
+        <a href="#project">Project</a>
+        <a href="#work">Research</a>
+        <a href="#papers">Papers</a>
+        <a href="#press">Press</a>
+        <a href="#onair" data-inner="">TV</a>
+        <a href="#code">Code &amp; data</a>
+        <a href="#music">Music</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <!-- once you scroll and the menu sticks on top, the name and a small photo ride in the bar with it; a click goes back up -->
+      <a class="brand" href="#top" aria-label="Gianluca Guidi, back to the top"><img src="assets/img/avatar.jpg?v=1662b2f" alt="" width="400" height="400" decoding="async" draggable="false" /><span>Gianluca Guidi</span></a>
+    </header>
+
+    <section class="about">
+      <p class="bio">
+        I’m a postdoc at Harvard working with
+        <a href="https://scholar.google.com/citations?hl=en&user=RSwElNMAAAAJ" target="_blank" rel="noopener">Francesca Dominici</a>,
+        after a PhD in AI for Social Sciences.
+      </p>
+      <p class="lede">I investigate the <span class="hl">hidden costs of AI</span> and what they mean for society and policy.</p>
+      <!-- topics: plain keywords for what the papers are about; a click opens the papers on that topic -->
+      <p class="topics" aria-label="Topics">
+        <a href="#papers" data-topic="ai">Data centers &amp; AI</a>
+        <a href="#papers" data-topic="energy">Energy &amp; carbon</a>
+        <a href="#papers" data-topic="water">Water</a>
+        <a href="#papers" data-topic="health">Air pollution &amp; health</a>
+        <a href="#papers" data-topic="justice">Environmental justice</a>
+      </p>
+      <!-- logos instead of words; the name stays in the link for screen readers and shows on hover -->
+      <p class="links">
+        <a href="https://scholar.google.com/citations?hl=it&user=mu45z3kAAAAJ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z" /></svg><span>Scholar</span></a>
+        <a href="https://github.com/gianguidi" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg><span>GitHub</span></a>
+        <a href="https://www.linkedin.com/in/gianluca-guidi/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg><span>LinkedIn</span></a>
+        <a href="https://orcid.org/0009-0009-8629-4620" target="_blank" rel="me noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z" /></svg><span>ORCID</span></a>
+        <a href="mailto:ggianluca@hsph.harvard.edu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" /></svg><span>Email</span></a>
+      </p>
     </section>
 
-    <section class="part" id="work">
-      <div class="wrap">
-        <div class="head rise">
-          <div><p class="kicker">Work</p><h2>Us and Them</h2></div>
-          <p>What the great gig in the sky really costs, and who ends up paying for it. Three threads:</p>
-        </div>
-        <ol class="tiles">
-          <li class="tile t1 rise">
-            <div class="art"><svg viewBox="0 0 320 200" aria-hidden="true">
-  <rect y="170" width="320" height="30" fill="#d9962f"/>
-  <path d="M110 26c11 17 17 26 17 35a17 17 0 0 1-34 0c0-9 6-18 17-35z" fill="#1f4e4a"/>
-  <rect x="48" y="94" width="22" height="10" fill="#1d1a2b"/><rect x="82" y="96" width="14" height="8" fill="#1d1a2b"/><rect x="146" y="94" width="22" height="10" fill="#1d1a2b"/>
-  <rect x="34" y="104" width="150" height="66" fill="#1d1a2b"/>
-  <rect x="46" y="116" width="12" height="6" fill="#ffe2a8" opacity="0.55"/><rect x="46" y="132" width="12" height="6" fill="#ffe2a8" opacity="0.70"/><rect x="46" y="148" width="12" height="6" fill="#ffe2a8" opacity="0.85"/><rect x="65" y="116" width="12" height="6" fill="#ffe2a8" opacity="1.00"/><rect x="65" y="132" width="12" height="6" fill="#ffe2a8" opacity="0.55"/><rect x="65" y="148" width="12" height="6" fill="#ffe2a8" opacity="0.70"/><rect x="84" y="116" width="12" height="6" fill="#ffe2a8" opacity="0.85"/><rect x="84" y="132" width="12" height="6" fill="#ffe2a8" opacity="1.00"/><rect x="84" y="148" width="12" height="6" fill="#ffe2a8" opacity="0.55"/><rect x="103" y="116" width="12" height="6" fill="#ffe2a8" opacity="0.70"/><rect x="103" y="132" width="12" height="6" fill="#ffe2a8" opacity="0.85"/><rect x="103" y="148" width="12" height="6" fill="#ffe2a8" opacity="1.00"/><rect x="122" y="116" width="12" height="6" fill="#ffe2a8" opacity="0.55"/><rect x="122" y="132" width="12" height="6" fill="#ffe2a8" opacity="0.70"/><rect x="122" y="148" width="12" height="6" fill="#ffe2a8" opacity="0.85"/><rect x="141" y="116" width="12" height="6" fill="#ffe2a8" opacity="1.00"/><rect x="141" y="132" width="12" height="6" fill="#ffe2a8" opacity="0.55"/><rect x="141" y="148" width="12" height="6" fill="#ffe2a8" opacity="0.70"/><rect x="160" y="116" width="12" height="6" fill="#ffe2a8" opacity="0.85"/><rect x="160" y="132" width="12" height="6" fill="#ffe2a8" opacity="1.00"/><rect x="160" y="148" width="12" height="6" fill="#ffe2a8" opacity="0.55"/>
-  <path d="M184 112C210 62 226 70 240 80M278 80q22 12 42 6" fill="none" stroke="#1d1a2b" stroke-width="2.5"/>
-  <path d="M240 170 258 62 276 170M246 136h24M250 106h16M236 80h44M243 150l23-14M252 106l14 30" fill="none" stroke="#1d1a2b" stroke-width="3" stroke-linejoin="round"/>
-</svg></div>
-            <h3>Energy, carbon and water</h3>
-            <p>The <a href="https://www.nature.com/articles/s41893-026-01985-7" target="_blank" rel="noopener">electricity and carbon</a> of U.S. hyperscale data centers, and <a href="https://arxiv.org/abs/2607.02531" target="_blank" rel="noopener">where they use water</a>, on site and at the power plant.</p>
-            <ul class="chips"><li>AI’s energy, carbon and water use</li><li>Energy and climate policy</li><li>Data science</li></ul>
-          </li>
-          <li class="tile t2 rise">
-            <div class="art"><svg viewBox="0 0 320 200" aria-hidden="true">
-  <rect y="170" width="320" height="30" fill="#86b6ae"/>
-  <g fill="#1d1a2b"><circle cx="65.7" cy="61.2" r="2.1" opacity="0.92"/><circle cx="70.2" cy="57.9" r="3.5" opacity="0.91"/><circle cx="74.8" cy="61.0" r="1.5" opacity="0.90"/><circle cx="69.3" cy="59.1" r="3.0" opacity="0.89"/><circle cx="69.3" cy="58.4" r="3.1" opacity="0.89"/><circle cx="74.0" cy="62.9" r="3.2" opacity="0.88"/><circle cx="83.3" cy="65.2" r="3.5" opacity="0.87"/><circle cx="79.8" cy="55.5" r="1.9" opacity="0.87"/><circle cx="89.4" cy="53.4" r="1.7" opacity="0.86"/><circle cx="90.1" cy="56.7" r="3.2" opacity="0.86"/><circle cx="91.7" cy="53.1" r="4.2" opacity="0.85"/><circle cx="88.6" cy="46.0" r="3.0" opacity="0.84"/><circle cx="96.0" cy="43.9" r="3.0" opacity="0.84"/><circle cx="96.5" cy="44.2" r="1.5" opacity="0.83"/><circle cx="92.7" cy="52.3" r="2.0" opacity="0.83"/><circle cx="93.1" cy="55.6" r="2.2" opacity="0.82"/><circle cx="101.4" cy="47.9" r="2.0" opacity="0.82"/><circle cx="98.9" cy="57.7" r="3.9" opacity="0.81"/><circle cx="105.4" cy="48.5" r="3.3" opacity="0.80"/><circle cx="101.4" cy="48.9" r="2.4" opacity="0.80"/><circle cx="113.2" cy="45.2" r="3.2" opacity="0.79"/><circle cx="113.2" cy="43.5" r="3.4" opacity="0.79"/><circle cx="107.7" cy="58.4" r="2.1" opacity="0.78"/><circle cx="109.3" cy="52.6" r="3.8" opacity="0.78"/><circle cx="119.1" cy="46.0" r="2.4" opacity="0.77"/><circle cx="121.3" cy="62.6" r="2.5" opacity="0.77"/><circle cx="115.3" cy="50.9" r="2.1" opacity="0.76"/><circle cx="120.9" cy="62.2" r="3.6" opacity="0.76"/><circle cx="120.4" cy="56.6" r="2.6" opacity="0.75"/><circle cx="118.5" cy="82.4" r="1.5" opacity="0.75"/><circle cx="120.4" cy="38.3" r="2.4" opacity="0.74"/><circle cx="121.6" cy="37.6" r="2.3" opacity="0.74"/><circle cx="134.5" cy="24.0" r="3.4" opacity="0.73"/><circle cx="124.4" cy="45.0" r="3.1" opacity="0.73"/><circle cx="134.1" cy="41.9" r="2.9" opacity="0.72"/><circle cx="129.0" cy="47.8" r="2.4" opacity="0.72"/><circle cx="134.8" cy="70.2" r="2.0" opacity="0.71"/><circle cx="137.0" cy="43.3" r="1.8" opacity="0.71"/><circle cx="143.7" cy="55.7" r="2.8" opacity="0.70"/><circle cx="141.7" cy="42.7" r="1.7" opacity="0.70"/><circle cx="145.2" cy="30.6" r="2.5" opacity="0.69"/><circle cx="137.7" cy="44.5" r="2.1" opacity="0.69"/><circle cx="139.6" cy="70.6" r="3.2" opacity="0.68"/><circle cx="144.7" cy="39.0" r="1.5" opacity="0.68"/><circle cx="153.2" cy="54.0" r="2.4" opacity="0.67"/><circle cx="145.1" cy="47.6" r="3.0" opacity="0.67"/><circle cx="155.1" cy="58.8" r="2.5" opacity="0.66"/><circle cx="150.7" cy="59.3" r="3.2" opacity="0.66"/><circle cx="154.2" cy="53.0" r="2.8" opacity="0.65"/><circle cx="153.1" cy="64.5" r="2.0" opacity="0.65"/><circle cx="164.3" cy="41.4" r="2.4" opacity="0.64"/><circle cx="155.4" cy="38.3" r="1.8" opacity="0.64"/><circle cx="159.6" cy="41.5" r="1.8" opacity="0.64"/><circle cx="158.0" cy="44.5" r="2.6" opacity="0.63"/><circle cx="161.5" cy="71.3" r="1.5" opacity="0.63"/><circle cx="163.1" cy="34.8" r="2.6" opacity="0.62"/><circle cx="164.4" cy="71.1" r="2.4" opacity="0.62"/><circle cx="169.1" cy="73.5" r="2.8" opacity="0.61"/><circle cx="174.7" cy="52.2" r="2.2" opacity="0.61"/><circle cx="171.7" cy="55.9" r="2.2" opacity="0.60"/><circle cx="176.9" cy="31.3" r="1.6" opacity="0.60"/><circle cx="174.5" cy="13.9" r="2.0" opacity="0.59"/><circle cx="181.6" cy="50.4" r="2.2" opacity="0.59"/><circle cx="177.9" cy="59.9" r="1.9" opacity="0.59"/><circle cx="177.4" cy="64.7" r="2.8" opacity="0.58"/><circle cx="182.5" cy="43.3" r="1.5" opacity="0.58"/><circle cx="189.4" cy="71.2" r="2.9" opacity="0.57"/><circle cx="189.2" cy="16.9" r="1.7" opacity="0.57"/><circle cx="186.3" cy="54.7" r="1.5" opacity="0.56"/><circle cx="186.6" cy="66.5" r="2.9" opacity="0.56"/><circle cx="186.7" cy="55.2" r="2.0" opacity="0.55"/><circle cx="196.6" cy="34.9" r="2.9" opacity="0.55"/><circle cx="193.3" cy="50.1" r="1.8" opacity="0.54"/><circle cx="199.7" cy="43.1" r="2.2" opacity="0.54"/><circle cx="196.1" cy="52.2" r="2.2" opacity="0.54"/><circle cx="197.2" cy="47.0" r="2.6" opacity="0.53"/><circle cx="194.5" cy="59.2" r="1.7" opacity="0.53"/><circle cx="201.3" cy="51.3" r="2.3" opacity="0.52"/><circle cx="198.5" cy="78.7" r="1.7" opacity="0.52"/><circle cx="204.3" cy="77.5" r="2.2" opacity="0.51"/><circle cx="203.7" cy="35.9" r="2.6" opacity="0.51"/><circle cx="202.6" cy="43.5" r="2.3" opacity="0.51"/><circle cx="204.5" cy="33.9" r="1.8" opacity="0.50"/><circle cx="206.9" cy="70.2" r="2.4" opacity="0.50"/><circle cx="205.5" cy="-5.9" r="2.6" opacity="0.49"/><circle cx="207.0" cy="71.4" r="1.7" opacity="0.49"/><circle cx="210.8" cy="88.6" r="2.5" opacity="0.48"/><circle cx="213.5" cy="40.6" r="1.6" opacity="0.48"/><circle cx="220.5" cy="48.7" r="2.6" opacity="0.48"/><circle cx="219.8" cy="32.3" r="1.4" opacity="0.47"/><circle cx="223.3" cy="48.2" r="2.5" opacity="0.47"/><circle cx="216.5" cy="82.6" r="1.5" opacity="0.46"/><circle cx="217.7" cy="43.2" r="2.1" opacity="0.46"/><circle cx="226.5" cy="52.5" r="1.6" opacity="0.45"/><circle cx="226.9" cy="55.9" r="2.3" opacity="0.45"/><circle cx="230.9" cy="79.9" r="1.5" opacity="0.45"/><circle cx="227.3" cy="58.2" r="2.2" opacity="0.44"/><circle cx="231.3" cy="60.4" r="1.7" opacity="0.44"/><circle cx="234.0" cy="39.8" r="1.4" opacity="0.43"/><circle cx="227.5" cy="53.0" r="2.2" opacity="0.43"/><circle cx="238.9" cy="24.2" r="1.9" opacity="0.42"/><circle cx="231.3" cy="49.7" r="1.5" opacity="0.42"/><circle cx="234.6" cy="89.1" r="2.2" opacity="0.42"/><circle cx="243.1" cy="39.9" r="1.6" opacity="0.41"/><circle cx="236.8" cy="89.4" r="2.2" opacity="0.41"/><circle cx="240.1" cy="83.0" r="1.9" opacity="0.40"/><circle cx="238.5" cy="99.1" r="2.2" opacity="0.40"/><circle cx="247.8" cy="45.1" r="2.1" opacity="0.39"/><circle cx="239.8" cy="61.5" r="2.1" opacity="0.39"/><circle cx="250.6" cy="44.9" r="2.1" opacity="0.39"/><circle cx="252.1" cy="60.0" r="1.5" opacity="0.38"/><circle cx="254.3" cy="101.1" r="2.0" opacity="0.38"/><circle cx="247.9" cy="74.3" r="1.6" opacity="0.37"/><circle cx="256.2" cy="43.6" r="1.6" opacity="0.37"/><circle cx="248.3" cy="72.3" r="2.0" opacity="0.37"/><circle cx="261.1" cy="84.1" r="1.6" opacity="0.36"/><circle cx="258.6" cy="17.2" r="1.7" opacity="0.36"/><circle cx="263.6" cy="103.2" r="1.5" opacity="0.35"/><circle cx="265.4" cy="91.9" r="1.6" opacity="0.35"/><circle cx="256.4" cy="118.9" r="1.6" opacity="0.35"/><circle cx="265.3" cy="56.6" r="1.7" opacity="0.34"/><circle cx="262.6" cy="97.0" r="1.7" opacity="0.34"/><circle cx="262.4" cy="69.0" r="1.9" opacity="0.33"/><circle cx="267.2" cy="68.6" r="1.8" opacity="0.33"/><circle cx="271.0" cy="60.0" r="1.4" opacity="0.32"/><circle cx="271.5" cy="51.8" r="1.6" opacity="0.32"/><circle cx="268.7" cy="92.5" r="1.5" opacity="0.32"/><circle cx="270.0" cy="41.8" r="1.6" opacity="0.31"/><circle cx="272.6" cy="69.0" r="1.6" opacity="0.31"/><circle cx="280.4" cy="84.6" r="1.7" opacity="0.30"/><circle cx="281.3" cy="58.6" r="1.6" opacity="0.30"/><circle cx="271.9" cy="60.7" r="1.5" opacity="0.30"/><circle cx="278.4" cy="44.2" r="1.6" opacity="0.29"/><circle cx="280.0" cy="58.3" r="1.5" opacity="0.29"/><circle cx="281.7" cy="110.4" r="1.4" opacity="0.28"/><circle cx="278.5" cy="51.1" r="1.5" opacity="0.28"/><circle cx="286.4" cy="53.8" r="1.6" opacity="0.28"/><circle cx="288.3" cy="115.9" r="1.5" opacity="0.27"/><circle cx="284.0" cy="95.9" r="1.5" opacity="0.27"/><circle cx="293.2" cy="81.2" r="1.4" opacity="0.26"/><circle cx="289.3" cy="67.7" r="1.5" opacity="0.26"/><circle cx="291.6" cy="67.6" r="1.4" opacity="0.26"/><circle cx="294.9" cy="121.7" r="1.5" opacity="0.25"/><circle cx="289.7" cy="82.1" r="1.5" opacity="0.25"/><circle cx="291.9" cy="110.6" r="1.4" opacity="0.24"/><circle cx="294.2" cy="73.8" r="1.5" opacity="0.24"/><circle cx="298.0" cy="94.4" r="1.5" opacity="0.24"/><circle cx="301.1" cy="46.9" r="1.5" opacity="0.23"/><circle cx="306.0" cy="52.4" r="1.4" opacity="0.23"/><circle cx="306.6" cy="57.3" r="1.4" opacity="0.22"/></g>
-  <rect x="20" y="128" width="72" height="42" fill="#1d1a2b"/>
-  <rect x="40" y="70" width="24" height="100" fill="#1d1a2b"/>
-  <rect x="40" y="82" width="24" height="6" fill="#f6f2ea"/><rect x="40" y="96" width="24" height="6" fill="#f6f2ea"/>
-  <path d="M214 170v-20l12 -12 12 12v20z" fill="#f6f2ea"/><rect x="223" y="161" width="6" height="9" fill="#1d1a2b"/><path d="M246 170v-24l13 -14.4 13 14.4v24z" fill="#f6f2ea"/><rect x="256" y="161" width="6" height="9" fill="#1d1a2b"/><path d="M280 170v-20l12 -12 12 12v20z" fill="#f6f2ea"/><rect x="289" y="161" width="6" height="9" fill="#1d1a2b"/>
-</svg></div>
-            <h3>Health</h3>
-            <p>The air pollution from the power plants that run AI, the <a href="https://europepmc.org/article/pmc/pmc13648786" target="_blank" rel="noopener">lives lost</a> when coal plants stay open to feed it, and a <a href="https://arxiv.org/abs/2410.09029" target="_blank" rel="noopener">grid planned around health</a>.</p>
-            <ul class="chips"><li>Air pollution and public health</li><li>Health equity</li></ul>
-          </li>
-          <li class="tile t3 rise">
-            <div class="art"><svg viewBox="0 0 320 200" aria-hidden="true">
-  <rect y="170" width="320" height="30" fill="#d4876e"/>
-  <path d="M160 126 136 170h48z" fill="#1d1a2b"/>
-  <g transform="rotate(12 160 126)">
-    <rect x="44" y="121" width="232" height="7" rx="3.5" fill="#1d1a2b"/>
-    <rect x="62" y="79" width="70" height="42" fill="#1d1a2b"/>
-    <rect x="70" y="88" width="8" height="5" fill="#f6d5c8"/><rect x="70" y="100" width="8" height="5" fill="#f6d5c8"/><rect x="70" y="112" width="8" height="5" fill="#f6d5c8"/><rect x="84" y="88" width="8" height="5" fill="#f6d5c8"/><rect x="84" y="100" width="8" height="5" fill="#f6d5c8"/><rect x="84" y="112" width="8" height="5" fill="#f6d5c8"/><rect x="98" y="88" width="8" height="5" fill="#f6d5c8"/><rect x="98" y="100" width="8" height="5" fill="#f6d5c8"/><rect x="98" y="112" width="8" height="5" fill="#f6d5c8"/><rect x="112" y="88" width="8" height="5" fill="#f6d5c8"/><rect x="112" y="100" width="8" height="5" fill="#f6d5c8"/><rect x="112" y="112" width="8" height="5" fill="#f6d5c8"/>
-    <g transform="translate(0 -49)"><path d="M196 170v-18l11 -10.8 11 10.8v18z" fill="#f6f2ea"/><rect x="204" y="161" width="6" height="9" fill="#1d1a2b"/><path d="M222 170v-22l11 -13.2 11 13.2v22z" fill="#f6f2ea"/><rect x="230" y="161" width="6" height="9" fill="#1d1a2b"/><path d="M248 170v-18l11 -10.8 11 10.8v18z" fill="#f6f2ea"/><rect x="256" y="161" width="6" height="9" fill="#1d1a2b"/></g>
-  </g>
-</svg></div>
-            <h3>People and justice</h3>
-            <p><a href="https://ajph.aphapublications.org/doi/full/10.2105/AJPH.2026.308678" target="_blank" rel="noopener">Who pays for AI</a>, and what it means for the communities living next to <a href="https://www.nature.com/articles/s41467-025-58287-3" target="_blank" rel="noopener">bitcoin mines</a> or a <a href="https://doi.org/10.1016/j.envpol.2026.129556" target="_blank" rel="noopener">proposed gas plant</a>.</p>
-            <ul class="chips"><li>Who pays for AI</li><li>Environmental justice</li><li>Social justice</li></ul>
-          </li>
-        </ol>
+    <!-- the project: a small picture of its main screen (the cloud is a place, over the map of America in points of
+         light: the project's own share image, served from its site), its name, and the way in. The whole row opens it -->
+    <aside class="project" id="project" aria-labelledby="project-name">
+      <img class="project-art" src="https://neverjustabuilding.org/assets/share/og-image.jpg" alt="The cloud is a place: a map of America drawn in points of light. Never Just a Building." width="1200" height="630" decoding="async" draggable="false" />
+      <div class="project-body">
+        <p class="project-kicker">Project</p>
+        <h2 class="project-name" id="project-name"><a href="https://neverjustabuilding.org/" target="_blank" rel="noopener">Never Just a Building</a></h2>
+        <p class="project-go" aria-hidden="true">neverjustabuilding.org <span>↗</span></p>
       </div>
+    </aside>
+
+    <!-- what I work on and what I'm interested in, side by side: three threads, each under the prism colours it stands
+         for, with the work on the left and its interests as a short bulleted list on the right (under it on a phone) -->
+    <section id="work">
+      <h2><span class="kick"><span aria-hidden="true">A1 · </span>Research</span>Us and Them</h2>
+      <ol class="threads">
+        <li class="t1">
+          <h3>Energy, carbon and water</h3>
+          <p>The <a href="https://www.nature.com/articles/s41893-026-01985-7" target="_blank" rel="noopener">electricity and carbon</a> of U.S. hyperscale data centers, and <a href="https://arxiv.org/abs/2607.02531" target="_blank" rel="noopener">where they use water</a>, on site and at the power plant.</p>
+          <ul class="points" aria-label="Interests"><li>AI’s energy, carbon and water use</li><li>Energy and climate policy</li><li>Data science</li></ul>
+        </li>
+        <li class="t2">
+          <h3>Health</h3>
+          <p>The air pollution from the power plants that run AI, the <a href="https://europepmc.org/article/pmc/pmc13648786" target="_blank" rel="noopener">lives lost</a> when coal plants stay open to feed it, and a <a href="https://arxiv.org/abs/2410.09029" target="_blank" rel="noopener">grid planned around health</a>.</p>
+          <ul class="points" aria-label="Interests"><li>Air pollution and public health</li><li>Health equity</li></ul>
+        </li>
+        <li class="t3">
+          <h3>People and justice</h3>
+          <p><a href="https://ajph.aphapublications.org/doi/full/10.2105/AJPH.2026.308678" target="_blank" rel="noopener">Who pays for AI</a>, and what it means for the communities living next to <a href="https://www.nature.com/articles/s41467-025-58287-3" target="_blank" rel="noopener">bitcoin mines</a> or a <a href="https://doi.org/10.1016/j.envpol.2026.129556" target="_blank" rel="noopener">proposed gas plant</a>.</p>
+          <ul class="points" aria-label="Interests"><li>Who pays for AI</li><li>Environmental justice</li><li>Social justice</li></ul>
+        </li>
+      </ol>
+      <p class="muted aside">In short: what the great gig in the sky really costs, and who ends up paying for it.</p>
     </section>
 
-    <section class="band project" id="project">
-      <div class="wrap">
-        <div class="rise">
-          <p class="kicker">Project</p>
-          <h2><a href="https://neverjustabuilding.org/" target="_blank" rel="noopener">Never Just a Building</a></h2>
-          <p class="sub">The cloud is a place. From our <i>Nature Sustainability</i> study of 403 U.S. hyperscale data centers, May 2024 to April 2025:</p>
-          <p class="stat"><b>25.7</b><span>million tonnes of CO₂ in a year, about as much as Denmark</span></p>
-          <div class="waffle" role="img" aria-label="Of every 100 kilowatt-hours they used, 54 came from fossil fuels"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <p class="legend"><b></b>54 of every 100 kWh came from fossil fuels</p>
-          <a class="btn" href="https://neverjustabuilding.org/" target="_blank" rel="noopener">neverjustabuilding.org ↗</a>
-        </div>
-        <figure class="rise">
-          <img src="https://neverjustabuilding.org/assets/share/og-image.jpg" alt="The cloud is a place: a map of America drawn in points of light. Never Just a Building." width="1200" height="630" />
-          <figcaption>America, drawn in points of light</figcaption>
-        </figure>
-      </div>
-      <svg class="skyline" viewBox="0 0 1440 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect x="0" y="69" width="73" height="41"/><rect class="w" x="47" y="78" width="6" height="3"/><rect class="w" x="10" y="94" width="6" height="3"/><rect class="w" x="12" y="88" width="6" height="3"/><rect x="77" y="81" width="106" height="29"/><rect class="w" x="87" y="90" width="6" height="3"/><rect x="187" y="35" width="87" height="75"/><rect x="278" y="77" width="62" height="33"/><rect class="w" x="287" y="98" width="6" height="3"/><rect class="w" x="320" y="86" width="6" height="3"/><rect class="w" x="298" y="95" width="6" height="3"/><rect x="344" y="81" width="112" height="29"/><rect class="w" x="356" y="92" width="6" height="3"/><rect class="w" x="355" y="97" width="6" height="3"/><rect class="w" x="367" y="93" width="6" height="3"/><rect x="460" y="70" width="85" height="40"/><rect x="549" y="49" width="105" height="61"/><rect class="w" x="568" y="94" width="6" height="3"/><rect x="658" y="64" width="105" height="46"/><rect class="w" x="676" y="89" width="6" height="3"/><rect class="w" x="672" y="90" width="6" height="3"/><rect x="767" y="62" width="39" height="48"/><rect class="w" x="794" y="87" width="6" height="3"/><rect class="w" x="786" y="94" width="6" height="3"/><rect class="w" x="783" y="84" width="6" height="3"/><rect x="810" y="30" width="106" height="80"/><rect class="w" x="854" y="53" width="6" height="3"/><rect class="w" x="839" y="82" width="6" height="3"/><rect x="920" y="78" width="63" height="32"/><rect class="w" x="959" y="93" width="6" height="3"/><rect class="w" x="947" y="97" width="6" height="3"/><rect x="987" y="52" width="89" height="58"/><rect x="1080" y="23" width="47" height="87"/><rect class="w" x="1091" y="74" width="6" height="3"/><rect class="w" x="1090" y="93" width="6" height="3"/><rect class="w" x="1099" y="36" width="6" height="3"/><rect x="1131" y="48" width="41" height="62"/><rect class="w" x="1159" y="78" width="6" height="3"/><rect class="w" x="1156" y="87" width="6" height="3"/><rect x="1176" y="30" width="106" height="80"/><rect x="1286" y="54" width="43" height="56"/><rect class="w" x="1314" y="66" width="6" height="3"/><rect class="w" x="1293" y="81" width="6" height="3"/><rect class="w" x="1312" y="98" width="6" height="3"/><rect x="1333" y="52" width="89" height="58"/><rect class="w" x="1383" y="61" width="6" height="3"/><rect class="w" x="1398" y="82" width="6" height="3"/><rect class="w" x="1360" y="67" width="6" height="3"/><rect x="1426" y="81" width="95" height="29"/><rect class="w" x="1468" y="91" width="6" height="3"/></svg>
+    <section id="papers">
+      <h2><span class="kick"><span aria-hidden="true">A2 · </span>Papers</span>Paperback Writer <span class="count">10 papers</span></h2>
+      <!-- by topic: only shown with the script; a paper can sit under more than one -->
+      <p class="filter" role="group" aria-label="Show papers on one topic">
+        <button type="button" data-topic="all" aria-pressed="true">All <span>10</span></button>
+        <button type="button" data-topic="ai" aria-pressed="false">Data centers &amp; AI <span></span></button>
+        <button type="button" data-topic="energy" aria-pressed="false">Energy &amp; carbon <span></span></button>
+        <button type="button" data-topic="water" aria-pressed="false">Water <span></span></button>
+        <button type="button" data-topic="health" aria-pressed="false">Air pollution &amp; health <span></span></button>
+        <button type="button" data-topic="justice" aria-pressed="false">Environmental justice <span></span></button>
+      </p>
+      <!-- each venue is set a little like its own masthead: .v, styled per journal or outlet -->
+      <ul class="list" id="papers-list">
+        <li data-topics="ai energy" class="fresh" data-until="2026-12-31"><a href="https://www.nature.com/articles/s41893-026-01985-7" target="_blank" rel="noopener">Assessing the carbon emissions and energy consumption of US hyperscale data centres</a><span class="src"><b class="v v-nature">Nature Sustainability</b></span><span class="yr">2026</span></li>
+        <li data-topics="health justice" class="fresh" data-until="2026-12-31"><a href="https://doi.org/10.1016/j.envpol.2026.129556" target="_blank" rel="noopener">Public health and economic burden of a proposed 3500-MW natural gas plant in Virginia</a><span class="src"><b class="v">Environmental Pollution</b></span><span class="yr">2026</span></li>
+        <li data-topics="ai energy health justice"><a href="https://ajph.aphapublications.org/doi/full/10.2105/AJPH.2026.308678" target="_blank" rel="noopener">Who Pays for Artificial Intelligence? Energy, Climate, and Health</a><span class="src"><b class="v v-ajph">American Journal of Public Health</b></span><span class="yr">2026</span></li>
+        <li data-topics="energy health justice"><a href="https://www.nature.com/articles/s41467-025-58287-3" target="_blank" rel="noopener">The environmental burden of the United States’ bitcoin mining boom</a><span class="src"><b class="v v-nature">Nature Communications</b></span><span class="yr">2025</span></li>
+        <li data-topics="ai water"><a href="https://arxiv.org/abs/2607.02531" target="_blank" rel="noopener">The Hidden Water Geography of U.S. Hyperscale Data Centers in the AI Era</a><span class="src"><b class="v v-arxiv">arXiv</b></span><span class="yr">2026</span></li>
+        <li data-topics="ai energy health"><a href="https://arxiv.org/abs/2411.09786" target="_blank" rel="noopener">Environmental Burden of United States Data Centers in the AI Era</a><span class="src"><b class="v v-arxiv">arXiv</b> · 100+ citations</span><span class="yr">2024</span></li>
+        <li data-topics="ai health" class="extra"><a href="https://europepmc.org/article/pmc/pmc13648786" target="_blank" rel="noopener">Delayed Coal Plant Retirements in the Era of Data Centers Carry a Measurable Mortality Cost</a><span class="src"><b class="v v-medrxiv">medRxiv</b></span><span class="yr">2026</span></li>
+        <li data-topics="energy" class="extra"><a href="https://www.nature.com/articles/s41598-024-57351-0" target="_blank" rel="noopener">Tracing two decades of carbon emissions using a network approach</a><span class="src"><b class="v v-nature">Scientific Reports</b></span><span class="yr">2024</span></li>
+        <li data-topics="ai energy health" class="extra"><a href="https://arxiv.org/abs/2410.09029" target="_blank" rel="noopener">Towards a Health-Based Power Grid Optimization in the AI Era</a><span class="src"><b class="v v-arxiv">arXiv</b></span><span class="yr">2024</span></li>
+        <li data-topics="energy" class="extra"><span class="t">The Global Carbon Trade Network</span><span class="src">working paper</span><span class="yr">—</span></li>
+      </ul>
+      <button class="more" type="button" aria-expanded="false" aria-controls="papers-list">Show all 10</button>
     </section>
 
-    <section class="part" id="papers">
-      <div class="wrap">
-        <div class="head rise">
-          <div><p class="kicker">Papers</p><h2>Paperback Writer</h2></div>
-          <p>Ten papers, newest first. Pick a thread to narrow them down.</p>
+    <section id="press">
+      <h2><span class="kick"><span aria-hidden="true">A3 · </span>Press</span>Here, There and Everywhere <span class="count">93 stories · print, TV, radio</span></h2>
+      <!-- On air: the TV interviews, above the clippings. The screen shows a still and loads YouTube (privacy-enhanced
+           mode) only when someone presses play; the two cards switch the channel. Without the script, both open YouTube -->
+      <div class="onair" id="onair">
+        <p class="onair-head"><span class="light" aria-hidden="true"></span>On air</p>
+        <div class="screen">
+          <a class="tv" href="https://www.youtube.com/watch?v=K4EC5fYrbUc" data-yt="K4EC5fYrbUc" aria-label="Play the PBS NewsHour interview"><img src="https://i.ytimg.com/vi/K4EC5fYrbUc/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span></a>
         </div>
-        <div class="filter" role="group" aria-label="Filter papers">
-          <button type="button" aria-pressed="true" data-cat="all">All · 10</button>
-          <button type="button" aria-pressed="false" data-cat="energy">Energy and carbon · 3</button>
-          <button type="button" aria-pressed="false" data-cat="water">Water · 1</button>
-          <button type="button" aria-pressed="false" data-cat="health">Health and justice · 6</button>
-        </div>
-        <ul class="rows" id="papers-list">
-        <li data-cat="energy" class="fresh" data-until="2026-12-31"><a href="https://www.nature.com/articles/s41893-026-01985-7" target="_blank" rel="noopener">Assessing the carbon emissions and energy consumption of US hyperscale data centres</a><span class="src"><b class="v v-nature">Nature Sustainability</b></span><span class="yr">2026</span></li>
-        <li data-cat="health" class="fresh" data-until="2026-12-31"><a href="https://doi.org/10.1016/j.envpol.2026.129556" target="_blank" rel="noopener">Public health and economic burden of a proposed 3500-MW natural gas plant in Virginia</a><span class="src"><b class="v">Environmental Pollution</b></span><span class="yr">2026</span></li>
-        <li data-cat="health"><a href="https://ajph.aphapublications.org/doi/full/10.2105/AJPH.2026.308678" target="_blank" rel="noopener">Who Pays for Artificial Intelligence? Energy, Climate, and Health</a><span class="src"><b class="v v-ajph">American Journal of Public Health</b></span><span class="yr">2026</span></li>
-        <li data-cat="water"><a href="https://arxiv.org/abs/2607.02531" target="_blank" rel="noopener">The Hidden Water Geography of U.S. Hyperscale Data Centers in the AI Era</a><span class="src"><b class="v v-arxiv">arXiv</b></span><span class="yr">2026</span></li>
-        <li data-cat="health"><a href="https://europepmc.org/article/pmc/pmc13648786" target="_blank" rel="noopener">Delayed Coal Plant Retirements in the Era of Data Centers Carry a Measurable Mortality Cost</a><span class="src"><b class="v v-medrxiv">medRxiv</b></span><span class="yr">2026</span></li>
-        <li data-cat="health"><a href="https://www.nature.com/articles/s41467-025-58287-3" target="_blank" rel="noopener">The environmental burden of the United States’ bitcoin mining boom</a><span class="src"><b class="v v-nature">Nature Communications</b></span><span class="yr">2025</span></li>
-        <li data-cat="health"><a href="https://arxiv.org/abs/2411.09786" target="_blank" rel="noopener">Environmental Burden of United States Data Centers in the AI Era</a><span class="src"><b class="v v-arxiv">arXiv</b> · 100+ citations</span><span class="yr">2024</span></li>
-        <li data-cat="energy"><a href="https://www.nature.com/articles/s41598-024-57351-0" target="_blank" rel="noopener">Tracing two decades of carbon emissions using a network approach</a><span class="src"><b class="v v-nature">Scientific Reports</b></span><span class="yr">2024</span></li>
-        <li data-cat="health"><a href="https://arxiv.org/abs/2410.09029" target="_blank" rel="noopener">Towards a Health-Based Power Grid Optimization in the AI Era</a><span class="src"><b class="v v-arxiv">arXiv</b></span><span class="yr">2024</span></li>
-        <li data-cat="energy"><span class="t">The Global Carbon Trade Network</span><span class="src">working paper</span><span class="yr">—</span></li>
+        <ul class="clips" aria-label="TV interviews">
+          <li aria-current="true"><a class="cue" href="https://www.youtube.com/watch?v=K4EC5fYrbUc" data-yt="K4EC5fYrbUc" data-name="PBS NewsHour"><span class="play" aria-hidden="true"></span><span class="who"><b class="v">PBS NewsHour</b></span><span class="what">Study reveals energy demands and emissions of America’s data centers</span></a><span class="meta"><span>With Amna Nawaz · 5:55</span><a href="https://www.pbs.org/newshour/show/study-reveals-energy-demands-and-emissions-of-americas-data-centers" target="_blank" rel="noopener">pbs.org</a></span></li>
+          <li><a class="cue" href="https://www.youtube.com/watch?v=KNPdnbTsxiA" data-yt="KNPdnbTsxiA" data-name="CBS News"><span class="play" aria-hidden="true"></span><span class="who"><b class="v">CBS News</b> · The Daily Report</span><span class="what">Large-scale data centers using as much power as some states and countries, study warns</span></a><span class="meta"><span>With Lindsey Reiser · 3:25</span><a href="https://www.cbsnews.com/video/some-data-centers-using-as-much-power-as-entire-states-study-warns/" target="_blank" rel="noopener">cbsnews.com</a></span></li>
         </ul>
       </div>
-    </section>
-
-    <section class="band press" id="press">
-      <div class="wrap">
-        <div class="head rise">
-          <div><p class="kicker">Press</p><h2>Here, There and Everywhere</h2></div>
-          <p class="count-big"><b>93</b><span>pieces in the press, two of them on TV</span></p>
-        </div>
-        <ul class="tv">
-          <li class="rise"><a href="https://www.youtube.com/watch?v=K4EC5fYrbUc" target="_blank" rel="noopener"><span class="shot"><img src="https://i.ytimg.com/vi/K4EC5fYrbUc/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" /></span><span class="who">PBS NewsHour</span><span class="what">Study reveals energy demands and emissions of America’s data centers</span><span class="meta">With Amna Nawaz · 5:55</span></a></li>
-          <li class="rise"><a href="https://www.youtube.com/watch?v=KNPdnbTsxiA" target="_blank" rel="noopener"><span class="shot"><img src="https://i.ytimg.com/vi/KNPdnbTsxiA/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" /></span><span class="who">CBS News · The Daily Report</span><span class="what">Large-scale data centers using as much power as some states and countries, study warns</span><span class="meta">With Lindsey Reiser · 3:25</span></a></li>
-        </ul>
-        <ul class="rows" id="press-list">
+      <ul class="list" id="press-list">
+        <!-- "fresh" puts a small New on it until data-until, then it quietly drops; "extra" waits behind Show all -->
         <li class="fresh" data-until="2026-12-31"><a href="https://www.nytimes.com/interactive/2026/11/16/climate/ai-data-center-pollution-carbon-emissions.html" target="_blank" rel="noopener">Carbon emissions of biggest U.S. data centers already rival entire countries, study reveals</a><span class="src"><b class="v v-nyt">The New York Times</b></span><span class="yr">2026</span></li>
         <li class="fresh" data-until="2026-12-31"><a href="https://www.washingtonpost.com/technology/2026/11/16/data-centers-take-up-almost-2-percent-us-electricity-use-study-shows/" target="_blank" rel="noopener">Largest data centers take up about 2 percent of U.S. electricity use, study says</a><span class="src"><b class="v v-wapo">The Washington Post</b></span><span class="yr">2026</span></li>
         <li class="fresh" data-until="2026-12-31"><a href="https://www.washingtonpost.com/health/2026/12/07/air-pollution-data-centers-power-use-linked-premature-deaths/" target="_blank" rel="noopener">Air pollution from data centers’ power use linked to premature deaths</a><span class="src"><b class="v v-wapo">The Washington Post</b> · on a new MIT study</span><span class="yr">2026</span></li>
@@ -337,65 +335,64 @@
         <li class="extra"><a href="https://spectrum.ieee.org/environmental-impact-of-bitcoin-mining" target="_blank" rel="noopener">Bitcoin Mining’s Outsized Impact on the U.S. Grid</a><span class="src"><b class="v">IEEE Spectrum</b></span><span class="yr">2025</span></li>
         <li class="extra"><a href="https://www.ai4business.it/intelligenza-artificiale/le-emissioni-dellintelligenza-artificiale-pronte-a-una-crescita-esponenziale/" target="_blank" rel="noopener">Le Emissioni dell’Intelligenza Artificiale Pronte a una Crescita Esponenziale</a><span class="src"><b class="v">AI4Business</b>, in Italian</span><span class="yr">2024</span></li>
         <li class="extra"><a href="https://www.thecooldown.com/green-business/ai-regulations-rejected-congress-trump/" target="_blank" rel="noopener">Researchers sound the alarm on controversial AI plan rejected by lawmakers</a><span class="src"><b class="v">The Cooldown</b></span><span class="yr">2025</span></li>
-        </ul>
-        <button class="more" type="button" aria-expanded="false" aria-controls="press-list">Show all 91</button>
-      </div>
+      </ul>
+      <button class="more" type="button" aria-expanded="false" aria-controls="press-list">Show all 91</button>
     </section>
 
-    <section class="part" id="code">
-      <div class="wrap">
-        <div class="head rise">
-          <div><p class="kicker">Code &amp; data</p><h2>Welcome to the Machine</h2></div>
-          <p>The data and code behind the papers.</p>
-        </div>
-        <ul class="cards">
-        <li><span class="tag data">data</span><a href="https://doi.org/10.7910/DVN/SKKTAG" target="_blank" rel="noopener">Hyperscalers Emissions and Energy Consumption in the US</a><span class="src"><b class="v v-harvard">Harvard Dataverse</b></span></li>
-        <li><span class="tag code">code</span><a href="https://github.com/gianguidi/hyperscale-emissions" target="_blank" rel="noopener">hyperscale-emissions</a><span class="src">electricity and carbon of U.S. hyperscale data centers</span></li>
-        <li><span class="tag code">code</span><a href="https://github.com/gianguidi/hyperscale-water-geography" target="_blank" rel="noopener">hyperscale-water-geography</a><span class="src">their water, on site and at the power plant</span></li>
-        <li><span class="tag code">code</span><a href="https://github.com/gianguidi/bitcoin_mining_env_burden" target="_blank" rel="noopener">bitcoin_mining_env_burden</a><span class="src">electricity, PM2.5 and communities near U.S. bitcoin mines</span></li>
-        </ul>
-      </div>
+    <section id="code">
+      <h2><span class="kick"><span aria-hidden="true">A4 · </span>Code &amp; data</span>Welcome to the Machine <span class="count">1 dataset · 3 repositories</span></h2>
+      <ul class="list">
+        <li><a href="https://doi.org/10.7910/DVN/SKKTAG" target="_blank" rel="noopener">Hyperscalers Emissions and Energy Consumption in the US</a><span class="src"><b class="v v-harvard">Harvard Dataverse</b></span><span class="yr tag data">data</span></li>
+        <li><a class="mono" href="https://github.com/gianguidi/hyperscale-emissions" target="_blank" rel="noopener">hyperscale-emissions</a><span class="src">electricity and carbon of U.S. hyperscale data centers</span><span class="yr tag code">code</span></li>
+        <li><a class="mono" href="https://github.com/gianguidi/hyperscale-water-geography" target="_blank" rel="noopener">hyperscale-water-geography</a><span class="src">their water, on site and at the power plant</span><span class="yr tag code">code</span></li>
+        <li><a class="mono" href="https://github.com/gianguidi/bitcoin_mining_env_burden" target="_blank" rel="noopener">bitcoin_mining_env_burden</a><span class="src">electricity, PM2.5 and communities near U.S. bitcoin mines</span><span class="yr tag code">code</span></li>
+      </ul>
     </section>
 
-    <section class="band music" id="music">
-      <div class="wrap">
-        <div class="rise">
-          <p class="kicker">Elsewhere</p>
-          <h2>A Day in the Life</h2>
-          <p>The rest of the time goes to music and art, the only parts of my life without error&nbsp;bars.</p>
-          <p>I play in <a href="https://www.instagram.com/project42.hdsi/" target="_blank" rel="noopener">Project42</a>, a 10+ person band that started with a few Harvard Data Science Initiative scholars. The name is the ultimate random seed, and roughly the latitude of both Boston and Rome. Not quite <i>Live at&nbsp;Pompeii</i>.</p>
-          <p class="muted">I got by with a little help from my PhD committee: Falco J. Bargagli Stoffi, Dino Pedreschi, Giulio Rossetti and Rossana Mastrandrea.</p>
-          <!-- Next on the setlist: a visitor suggests a song for the band to cover. It reaches Analytics as a
-               cover_suggestion event, with only what they typed. Only shown with the script -->
-          <form class="suggest" autocomplete="off">
-            <label for="cover">What should we cover next?</label>
-            <input id="cover" type="text" maxlength="80" placeholder="a song, and who it’s by" enterkeyhint="send" spellcheck="false">
-            <button type="submit">Suggest</button>
-            <output class="thanks" for="cover" aria-live="polite"></output>
-          </form>
-        </div>
-        <div class="player rise">
-          <video controls playsinline preload="none" poster="assets/img/ode-to-the-mets.jpg" src="assets/video/ode-to-the-mets.mp4"></video>
-          <p class="tracks">
-            <button type="button" aria-pressed="true" data-src="assets/video/ode-to-the-mets.mp4" data-poster="assets/img/ode-to-the-mets.jpg" data-shape="tall" data-title="Ode to the Mets">Ode to the Mets <span>The Strokes</span></button>
-            <button type="button" aria-pressed="false" data-src="assets/video/project42.mp4" data-poster="assets/img/video-poster.jpg" data-shape="wide" data-title="Get Lucky">Get Lucky <span>Daft Punk</span></button>
-          </p>
-        </div>
+    <section id="music">
+      <h2><span class="kick"><span aria-hidden="true">A5 · </span>Music</span>A Day in the Life</h2>
+      <p>The rest of the time goes to music and art, the only parts of my life without error&nbsp;bars.</p>
+      <p>
+        I play in <a href="https://www.instagram.com/project42.hdsi/" target="_blank" rel="noopener">Project42</a>, a 10+ person
+        band that started with a few Harvard Data Science Initiative scholars. The name is the ultimate random seed, and
+        roughly the latitude of both Boston and Rome.
+        <button class="inline" type="button" aria-controls="video">Watch us</button>,
+        not quite <i>Live at&nbsp;Pompeii</i>.
+      </p>
+      <div class="video tall" id="video">
+        <video controls playsinline preload="none" poster="assets/img/ode-to-the-mets.jpg" src="assets/video/ode-to-the-mets.mp4"></video>
+        <!-- the setlist: the main song, and a +1 -->
+        <p class="tracks">
+          <button class="track" type="button" aria-pressed="true" data-src="assets/video/ode-to-the-mets.mp4" data-poster="assets/img/ode-to-the-mets.jpg" data-shape="tall" data-title="Ode to the Mets">Ode to the Mets <span>The Strokes</span></button>
+          <button class="track" type="button" aria-pressed="false" data-src="assets/video/project42.mp4" data-poster="assets/img/video-poster.jpg" data-shape="wide" data-title="Get Lucky"><b>+1</b> Get Lucky <span>Daft Punk</span></button>
+        </p>
       </div>
+      <p class="muted">
+        I got by with a little help from my PhD committee: Falco J. Bargagli Stoffi, Dino Pedreschi, Giulio Rossetti and Rossana Mastrandrea.
+      </p>
+      <!-- Next on the setlist: a visitor suggests a song for the band to cover. It reaches Analytics as a
+           cover_suggestion event, with only what they typed. Only shown with the script -->
+      <form class="suggest" autocomplete="off">
+        <label for="cover">What should we cover next?</label>
+        <input id="cover" type="text" maxlength="80" placeholder="a song, and who it’s by" enterkeyhint="send" spellcheck="false">
+        <button type="submit">Suggest</button>
+        <output class="thanks" for="cover" aria-live="polite"></output>
+      </form>
     </section>
 
-    <section class="band contact" id="contact">
-      <div class="wrap">
-        <p class="kicker">Contact</p>
-        <h2>Come Together</h2>
-        <p>For press, policy or research, write to</p>
-        <a class="mail" href="mailto:ggianluca@hsph.harvard.edu">ggianluca@hsph.harvard.edu</a>
-        <div class="foot"><span>Cambridge, MA · 42.37°N</span><a href="#top">Get back ↑</a></div>
-      </div>
+    <section id="contact">
+      <h2><span class="kick"><span aria-hidden="true">B1 · </span>Contact</span>Come Together</h2>
+      <p>For press, policy or research, write to <a href="mailto:ggianluca@hsph.harvard.edu">ggianluca@hsph.harvard.edu</a>.</p>
     </section>
+
+    <footer>
+      <span>Cambridge, MA · 42.37°N<span class="clock" aria-hidden="true"></span></span>
+      <a class="top" href="#top">Get back ↑</a>
+      <button class="np" type="button" title="Probably playing right now, Cambridge time. Click for the next track." hidden><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="song"></span> <span class="by"></span></button>
+    </footer>
   </main>
 
-  <script src="assets/js/script.js?v=c632df7"></script>
+  <script src="assets/js/script.js?v=b632ed0"></script>
 
   <!-- GA4: more detailed tracking (Scholar, email, outbound, video, "show all") -->
   <script>
