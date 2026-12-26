@@ -95,7 +95,7 @@ body{overflow-x:clip}
    right end; on phones they get a row of their own just above the menu. A click on them goes back to the top */
 .intro{--brand-row:0px}
 .brand{position:absolute;left:0;bottom:0;z-index:1;display:flex;align-items:center;gap:10px;height:var(--menu-h,41px);font:600 15px/1 var(--sans);letter-spacing:-.02em;color:var(--text);text-decoration:none;white-space:nowrap;opacity:0;visibility:hidden;transform:translateX(-6px);transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s}
-.brand img{flex:none;width:26px;height:26px;border-radius:6px;object-fit:cover;background:var(--line);box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--line);pointer-events:none;-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;transition:box-shadow .35s ease}
+.brand img{flex:none;width:26px;height:26px;border-radius:50%;object-fit:cover;background:var(--line);box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--line);pointer-events:none;-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;transition:box-shadow .35s ease}
 .js.stuck .brand{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s}
 [data-style="remaster"] .brand{display:none}
 @media (min-width:521px){
@@ -183,13 +183,13 @@ body{overflow-x:clip}
 /* the name, set big like the title on a sleeve */
 .intro h1{font-size:clamp(36px,5.6vw,52px);line-height:1;letter-spacing:-.045em;text-wrap:balance}
 .role{margin:12px 0 0;font:400 13px/1.4 var(--mono);color:var(--muted)}
-/* the photo: a portrait with soft square corners, set large beside the name */
-.avatar{grid-column:2 / 4;grid-row:1 / 5;justify-self:end;position:relative;width:240px;height:300px;margin:0;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--line);box-shadow:0 0 0 1px var(--line);-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;transition:box-shadow .35s ease}
+/* the photo is the record's label: one fine groove runs round it. Set large beside the name */
+.avatar{grid-column:2 / 4;grid-row:1 / 5;justify-self:end;position:relative;width:240px;height:240px;margin:10px;padding:0;border:0;border-radius:50%;overflow:hidden;background:var(--line);box-shadow:0 0 0 9px var(--bg),0 0 0 10px var(--line);-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;transition:box-shadow .35s ease}
 /* the photo can't be grabbed: clicks, right-clicks and long presses land on the button, never on the image itself */
-.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:54% 40%;transition:transform .6s cubic-bezier(.2,.7,.2,1);-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;pointer-events:none}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1);-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;pointer-events:none}
 /* point at it and it leans in a little */
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .avatar:hover img{transform:scale(1.04)}
+  .avatar:hover img{transform:scale(1.08)}
 }
 
 .bio,.lede{font-size:17px;line-height:1.5;letter-spacing:-.01em}
@@ -416,9 +416,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;ma
   section{margin-top:44px}
   /* on a phone: the switches just above the photo, then name and photo, what's on (on two lines, under the photo),
      then the menu across the whole width */
-  .avatar{width:136px;height:170px;margin:0;border-radius:12px}
+  .avatar{width:140px;height:140px;margin:7px 7px 7px 3px;box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--line)}
   /* the name and the photo share a row: on narrower phones the name steps down so all of it shows beside the photo */
-  .intro h1{font-size:clamp(20px,calc(16vw - 32px),34px)}
+  .intro h1{font-size:clamp(20px,calc(15vw - 32px),34px)}
   .role{font-size:12px}
   :root:not([data-style="remaster"]) .lede{font-size:20px}
   :root:not([data-style="remaster"]) section:not(.about){margin-top:56px;padding-top:22px}
@@ -589,7 +589,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;ma
   :root:not([data-style="remaster"]) .intro{--sw-right:0px}
   .intro h1{font-size:clamp(64px,6.4vw,104px);letter-spacing:-.05em}
   .role{font-size:14px;margin-top:18px}
-  .avatar{width:320px;height:400px;border-radius:18px}
+  .avatar{width:340px;height:340px}
   /* once stuck, the menu's links stop short of the two switches */
   :root:not([data-style="remaster"]).stuck .menu{padding-left:calc(100% - var(--links,330px) - 110px)}
   .menu{gap:26px;font-size:14px}
