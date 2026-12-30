@@ -95,7 +95,7 @@ body{overflow-x:clip}
    right end; on phones they get a row of their own just above the menu. A click on them goes back to the top */
 .intro{--brand-row:0px}
 .brand{position:absolute;left:0;bottom:0;z-index:1;display:flex;align-items:center;gap:10px;height:var(--menu-h,41px);font:600 15px/1 var(--sans);letter-spacing:-.02em;color:var(--text);text-decoration:none;white-space:nowrap;opacity:0;visibility:hidden;transform:translateX(-6px);transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s}
-.brand img{flex:none;width:26px;height:26px;border-radius:50%;object-fit:cover;background:var(--line);box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--line);pointer-events:none;-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;transition:box-shadow .35s ease}
+.brand img{flex:none;width:26px;height:26px;border-radius:50%;object-fit:cover;background:var(--line);pointer-events:none;-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;transition:box-shadow .35s ease}
 .js.stuck .brand{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s}
 [data-style="remaster"] .brand{display:none}
 @media (min-width:521px){
@@ -185,8 +185,8 @@ body{overflow-x:clip}
 .role{margin:12px 0 0;font:400 13px/1.4 var(--mono);color:var(--muted)}
 /* a hello over the name */
 .hello{margin:0 0 12px;font:500 clamp(17px,1.9vw,22px)/1.2 var(--sans);letter-spacing:-.01em;color:var(--muted)}
-/* the photo is the record's label: one fine groove runs round it. Set large beside the name */
-.avatar{grid-column:2 / 4;grid-row:1 / 5;justify-self:end;position:relative;width:280px;height:280px;margin:10px;padding:0;border:0;border-radius:50%;overflow:hidden;background:var(--line);outline:1px solid var(--line);outline-offset:9px;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;transition:box-shadow .35s ease}
+/* the photo, set large beside the name: just the photo, nothing round it */
+.avatar{grid-column:2 / 4;grid-row:1 / 5;justify-self:end;position:relative;width:280px;height:280px;margin:10px;padding:0;border:0;border-radius:50%;overflow:hidden;background:var(--line);-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;transition:box-shadow .35s ease}
 /* the photo can't be grabbed: clicks, right-clicks and long presses land on the button, never on the image itself */
 .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1);-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;pointer-events:none}
 /* point at it and it leans in a little */
@@ -419,7 +419,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;ma
   section{margin-top:44px}
   /* on a phone: the switches just above the photo, then name and photo, what's on (on two lines, under the photo),
      then the menu across the whole width */
-  .avatar{width:min(168px,44vw);height:min(168px,44vw);margin:7px 7px 7px 3px;outline-offset:6px}
+  .avatar{width:min(168px,44vw);height:min(168px,44vw);margin:7px 7px 7px 3px}
   /* the name and the photo share a row: on narrower phones the name steps down so all of it shows beside the photo */
   .intro h1{font-size:clamp(24px,8vw,34px)}
   .hello{margin-bottom:8px;font-size:16px}
