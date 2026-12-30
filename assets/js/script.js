@@ -397,30 +397,29 @@
     }));
   }
 
-  // On air: the screen shows a still until someone presses play, then YouTube in its privacy-enhanced mode (nothing
-  // from YouTube but the still until then). The cards switch the channel and roll it; without this script, both
-  // simply open YouTube
+  // On air: each screen shows a still until someone presses play, then YouTube in its privacy-enhanced mode
+  // (nothing from YouTube but the still until then). The title under it plays it too. One at a time: starting the
+  // other puts the first one's still back. Without this script, both simply open YouTube
   const onair = document.querySelector(".onair");
   if (onair) {
-    const screen = onair.querySelector(".screen"), tv = onair.querySelector(".tv");
-    const cues = [...onair.querySelectorAll(".cue")];
-    const roll = (cue) => {
-      cues.forEach((c) => c === cue ? c.parentElement.setAttribute("aria-current", "true") : c.parentElement.removeAttribute("aria-current"));
+    let on = null; // the screen that's playing, and the still it had
+    const roll = (li) => {
+      const screen = li.querySelector(".screen"), tv = screen && screen.querySelector(".tv");
+      if (!tv) return; // already playing
+      if (on) on[0].replaceChildren(on[1]);
       const f = document.createElement("iframe");
-      f.src = "https://www.youtube-nocookie.com/embed/" + cue.dataset.yt + "?autoplay=1&rel=0&playsinline=1";
-      f.title = cue.dataset.name + " interview";
+      f.src = "https://www.youtube-nocookie.com/embed/" + tv.dataset.yt + "?autoplay=1&rel=0&playsinline=1";
+      f.title = tv.dataset.name + " interview";
       f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       f.allowFullscreen = true;
       screen.replaceChildren(f);
+      on = [screen, tv];
       if (stage && !stage.paused) stage.pause();
-      if (screen.getBoundingClientRect().top < 0) screen.scrollIntoView({ block: "start" });
-      ga("interview_play", { outlet: cue.dataset.name });
+      ga("interview_play", { outlet: tv.dataset.name });
     };
-    if (tv) tv.addEventListener("click", (e) => {
-      e.preventDefault();
-      roll(cues.find((c) => c.parentElement.getAttribute("aria-current") === "true") || cues[0]);
+    onair.querySelectorAll(".clips > li").forEach((li) => {
+      li.querySelectorAll(".tv, .cue").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); roll(li); }));
     });
-    cues.forEach((c) => c.addEventListener("click", (e) => { e.preventDefault(); roll(c); }));
   }
 
   // Next on the setlist: a song for the band to cover. It goes to Analytics as typed, minus anything that looks like

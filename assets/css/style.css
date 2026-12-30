@@ -316,35 +316,39 @@ body{overflow-x:clip}
 .list .yr.tag.data{color:color-mix(in srgb,var(--sp5) 70%,var(--text));background:color-mix(in srgb,var(--sp5) 13%,transparent)}
 .list .yr.tag.code{color:color-mix(in srgb,var(--sp4) 70%,var(--text));background:color-mix(in srgb,var(--sp4) 15%,transparent)}
 
-/* On air: the TV interviews, above the clippings. A small studio light that breathes, a screen that shows a still
-   until someone presses play (then YouTube, in its privacy-enhanced mode), and one card per clip to switch the
-   channel, with the broadcaster's own page linked under it. Cards side by side, one under the other on a phone */
-.onair{margin:0 0 26px}
-.onair-head{display:flex;align-items:center;gap:9px;margin:0 0 12px;font:500 11px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+/* On air: the TV interviews, above the clippings. A small studio light that breathes, a line that says what they
+   are, then one screen per interview, side by side (one under the other on a phone). Each screen shows a still of
+   the interview from about halfway through, so you see who's talking, and turns into YouTube (privacy-enhanced
+   mode) when someone presses play. Under it, the segment's title and the broadcaster's own page */
+.onair{margin:0 0 34px}
+.onair-head{display:flex;align-items:center;gap:9px;margin:0 0 10px;font:500 11px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.onair-lede{margin:0 0 16px;font-size:17px;line-height:1.45;font-weight:500;letter-spacing:-.012em;text-wrap:pretty}
 .onair .light{width:8px;height:8px;border-radius:50%;background:var(--sp1);box-shadow:0 0 0 3px color-mix(in srgb,var(--sp1) 20%,transparent)}
 @media (prefers-reduced-motion:no-preference){.onair .light{animation:onair 2.6s ease-in-out infinite}}
 @keyframes onair{50%{opacity:.55;box-shadow:0 0 0 6px color-mix(in srgb,var(--sp1) 0%,transparent)}}
-.onair .play{position:relative;display:block;width:36px;height:36px;border-radius:50%;background:var(--c);transition:transform .2s}
-.onair .play::after{content:"";position:absolute;left:14px;top:11px;border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent #fff}
+.clips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px}
+.clips > li{min-width:0}
+.clips p{margin:0}
 .screen{position:relative;margin:0 0 12px;aspect-ratio:16 / 9;border-radius:12px;overflow:hidden;background:#000}
 .screen .tv,.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.screen img{display:block;width:100%;height:100%;object-fit:cover;opacity:.9;transition:opacity .25s,transform .5s}
-.screen .tv:hover img{opacity:1;transform:scale(1.015)}
-.screen .play{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
-.screen .play::after{left:25px;top:19px;border-width:12px 0 12px 19px}
-.screen .tv:hover .play{transform:scale(1.08)}
-.clips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.clips > li{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;transition:background .15s,border-color .15s}
-.clips > li:hover,.clips > li[aria-current="true"]{background:color-mix(in srgb,var(--c) 6%,transparent);border-color:color-mix(in srgb,var(--c) 40%,transparent)}
-.clips .cue{flex:1;display:grid;grid-template-columns:36px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:13px;row-gap:3px;padding:14px 16px 0 14px;color:inherit;text-decoration:none;border-radius:12px 12px 0 0}
-.clips .cue .play{grid-row:1 / span 2}
-.clips .cue:hover .play{transform:scale(1.08)}
-.clips > li:not([aria-current="true"]) .play{background:color-mix(in srgb,var(--c) 55%,var(--faint))}
-.clips .who{font-size:13.5px;color:var(--muted)}
+.screen img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+/* the way in: a dark pill in the top corner, where it never covers the face or the channel's own captions */
+.screen .watch{position:absolute;left:10px;top:10px;display:flex;align-items:center;gap:9px;padding:5px 14px 5px 5px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font:500 14px/1 var(--sans);letter-spacing:-.005em;font-variant-numeric:tabular-nums;transition:background .2s}
+.onair .play{position:relative;flex:none;display:block;width:26px;height:26px;border-radius:50%;background:var(--sp1);transition:transform .2s}
+.onair .play::after{content:"";position:absolute;left:10px;top:8px;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #fff}
+.screen .tv:focus-visible{outline:none}
+.screen:has(.tv:focus-visible){outline:2px solid var(--text);outline-offset:3px}
+@media (hover:hover){
+  .screen .tv:hover img{transform:scale(1.025)}
+  .screen .tv:hover .watch{background:rgba(0,0,0,.88)}
+  .screen .tv:hover .play{transform:scale(1.1)}
+}
 .clips .what{font-weight:500;line-height:1.38;text-wrap:pretty}
-.clips .meta{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:10px;padding:6px 16px 14px 63px;font-size:13px;color:var(--faint)}
-.clips .meta a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
-.clips .meta a:hover{color:var(--text);text-decoration-color:var(--faint)}
+.clips .what a{text-decoration:none}
+.clips .what a:hover{text-decoration:underline;text-decoration-color:var(--faint)}
+.clips .who{margin-top:5px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.clips .who a{color:inherit;text-decoration-color:var(--line)}
+.clips .who a:hover{color:var(--text);text-decoration-color:var(--faint)}
 @media (max-width:640px){.clips{grid-template-columns:1fr}}
 
 /* Next on the setlist: one line, a box and a small button. Only there when the script is (it needs it), and quiet:
@@ -623,11 +627,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;ma
   #papers-list li,#press-list li,#code .list li{margin:0 -10px}
   section > .more{justify-self:start;margin-top:16px}
 
-  /* on air: the screen big on the left, the two interviews stacked beside it */
-  .onair{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:24px;align-items:start}
-  .onair-head{grid-column:1 / -1}
-  .screen{margin:0}
-  .clips{grid-template-columns:1fr}
+  /* on air: the two interviews side by side, a little more room between them */
+  .clips{column-gap:32px}
+  .onair-lede{font-size:19px}
 
   /* A Day in the Life: the words, and the band's video beside them */
   :root:not([data-style="remaster"]) #music{grid-template-columns:300px minmax(0,1fr) 300px}
