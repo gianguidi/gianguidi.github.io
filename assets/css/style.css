@@ -322,7 +322,7 @@ body{overflow-x:clip}
    mode) when someone presses play. Under it, the segment's title and the broadcaster's own page */
 .onair{margin:0 0 34px}
 .onair-head{display:flex;align-items:center;gap:9px;margin:0 0 10px;font:500 11px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
-.onair-lede{margin:0 0 16px;font-size:17px;line-height:1.45;font-weight:500;letter-spacing:-.012em;text-wrap:pretty}
+.onair-lede,.press-lede{margin:0 0 16px;font-size:17px;line-height:1.45;font-weight:500;letter-spacing:-.012em;text-wrap:pretty}
 .onair .light{width:8px;height:8px;border-radius:50%;background:var(--sp1);box-shadow:0 0 0 3px color-mix(in srgb,var(--sp1) 20%,transparent)}
 @media (prefers-reduced-motion:no-preference){.onair .light{animation:onair 2.6s ease-in-out infinite}}
 @keyframes onair{50%{opacity:.55;box-shadow:0 0 0 6px color-mix(in srgb,var(--sp1) 0%,transparent)}}
@@ -629,7 +629,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;ma
 
   /* on air: the two interviews side by side, a little more room between them */
   .clips{column-gap:32px}
-  .onair-lede{font-size:19px}
+  .onair-lede,.press-lede{font-size:19px}
 
   /* A Day in the Life: the words, and the band's video beside them */
   :root:not([data-style="remaster"]) #music{grid-template-columns:300px minmax(0,1fr) 300px}
